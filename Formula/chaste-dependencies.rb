@@ -12,7 +12,11 @@ class ChasteDependencies < Formula
   homepage "https://chaste.github.io/"
   url "file://"+formula_path
   version "4"
-  sha256 File.exist?(formula_path) ? Digest::SHA256.file(formula_path).hexdigest : "0"*64
+  if File.exist?(formula_path)
+    sha256 Digest::SHA256.file(formula_path).hexdigest
+  else
+    sha256 "0"*64
+  end
   license "BSD-3-Clause"
 
   bottle do
